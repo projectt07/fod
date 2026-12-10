@@ -1,0 +1,194 @@
+A. LIST PROGRAMS
+1. Find all pairs whose sum equals a target (Slip 1)
+a = [1, 2, 3, 4, 5]
+target = 6
+for i in range(len(a)):
+    for j in range(i + 1, len(a)):
+        if a[i] + a[j] == target:
+            print(a[i], a[j])
+
+2. Separate even and odd numbers (Slips 3, 22)
+a = [1, 2, 3, 4, 5, 6]
+even = []
+odd = []
+for n in a:
+    if n % 2 == 0:
+        even.append(n)
+    else:
+        odd.append(n)
+print("Even:", even)
+print("Odd:", odd)
+
+3. Rotate list n positions to the right (Slip 4)
+a = [1, 2, 3, 4, 5]
+n = 2
+n = n % len(a)
+result = a[-n:] + a[:-n]
+print(result)
+
+4. Find all subsets of a list (Slips 5, 21)
+from itertools import combinations
+a = [1, 2, 3]
+result = []
+for r in range(len(a) + 1):
+    for item in combinations(a, r):
+        result.append(list(item))
+print(result)
+
+5. Create a tuple containing prime numbers (Slip 6)
+a = (2, 3, 4, 5, 6, 7, 8, 9)
+prime = []
+for n in a:
+    if n > 1:
+        for i in range(2, n):
+            if n % i == 0:
+                break
+        else:
+            prime.append(n)
+print(tuple(prime))
+
+6. Extract salaries and calculate average (Slip 7)
+employees = [
+    {"name": "Amit", "salary": 30000},
+    {"name": "Riya", "salary": 40000},
+    {"name": "Neha", "salary": 50000}
+]
+salaries = tuple(e["salary"] for e in employees)
+print("Salaries:", salaries)
+print("Average:", sum(salaries) / len(salaries))
+
+7. Merge two equal-length tuples into pairs (Slip 8)
+a = (1, 2, 3)
+b = ("A", "B", "C")
+print(tuple(zip(a, b)))
+
+8. Sort tuple of tuples by second value (Slip 9)
+data = (("Amit", 80), ("Riya", 95), ("Neha", 70))
+print(tuple(sorted(data, key=lambda x: x[1])))
+
+9. Find longest string and its index (Slip 10)
+Simple explanation: max() with len finds the longest word; index() gives its position.
+Python Program
+words = ("Python", "Java", "Computer", "SQL")
+longest = max(words, key=len)
+print("Longest:", longest)
+print("Index:", words.index(longest))
+
+10. Find repeated elements in a list using sets (Slip 11)
+
+a = [1, 2, 3, 2, 4, 1, 5]
+seen = set()
+repeated = set()
+for n in a:
+    if n in seen:
+        repeated.add(n)
+    else:
+        seen.add(n)
+print(repeated)
+
+11. Find students playing both, only one, or neither sport (Slip 12)
+
+all_students = {"Amit", "Riya", "Neha", "Raj", "Kiran"}
+cricket = {"Amit", "Riya", "Raj"}
+football = {"Riya", "Neha"}
+print("Both:", cricket & football)
+print("Only one:", cricket ^ football)
+print("Neither:", all_students - (cricket | football))
+
+12. Generate the power set of a set (Slip 13)
+
+from itertools import combinations
+a = {1, 2, 3}
+values = list(a)
+power = []
+for r in range(len(values) + 1):
+    for item in combinations(values, r):
+        power.append(set(item))
+print(power)
+
+13. Filter number-square tuples with even square (Slip 14)
+a = [1, 2, 3, 4, 5]
+result = []
+for n in a:
+    pair = (n, n * n)
+    if pair[1] % 2 == 0:
+        result.append(pair)
+print(result)
+
+14. Compare sets for equality, subset and common elements (Slip 15)
+a = {1, 2, 3}
+b = {2, 3, 4}
+c = {1, 2, 3}
+print("Equal:", a == c)
+print("A subset of B:", a.issubset(b))
+print("Common:", a.intersection(b))
+
+15. Find student with highest marks (Slip 2)
+students = [
+    {"name": "Amit", "marks": 75},
+    {"name": "Riya", "marks": 92},
+    {"name": "Neha", "marks": 85}
+]
+topper = max(students, key=lambda x: x["marks"])
+print(topper["name"], topper["marks"])
+
+16. Display books and authors for a selected genre (Slip 16)
+library = {
+    "Science": [
+        {"book": "Physics", "author": "A. Kumar"},
+        {"book": "Chemistry", "author": "R. Shah"}
+    ],
+    "History": [{"book": "Ancient India", "author": "S. Rao"}]
+}
+genre = "Science"
+for item in library[genre]:
+    print(item["book"], "-", item["author"])
+
+17. Find highest-priced product and apply 10% discount (Slip 17)
+
+products = {"Pen": 20, "Bag": 800, "Book": 100}
+highest = max(products, key=products.get)
+print("Highest:", highest, products[highest])
+for name in products:
+    products[name] *= 0.90
+print(products)
+
+
+18. Merge dictionaries containing list values (Slip 18)
+d1 = {"A": [1, 2], "B": [3]}
+d2 = {"A": [4], "C": [5, 6]}
+result = {k: v.copy() for k, v in d1.items()}
+for k, v in d2.items():
+    if k in result:
+        result[k].extend(v)
+    else:
+        result[k] = v.copy()
+print(result)
+
+19. Find attendance below 75% and average marks (Slip 19)
+students = {
+    "Amit": {"attendance": 70, "marks": 80},
+    "Riya": {"attendance": 90, "marks": 90},
+    "Neha": {"attendance": 65, "marks": 70}
+}
+marks = []
+for name, info in students.items():
+    marks.append(info["marks"])
+    if info["attendance"] < 75:
+        print("Low attendance:", name)
+print("Average marks:", sum(marks) / len(marks))
+Sample Output:
+Low attendance: Amit
+Low attendance: Neha
+Average marks: 80.0
+
+20. Group anagrams using sorted words as dictionary keys (Slip 20)
+
+words = ["eat", "tea", "tan", "ate", "nat", "bat"]
+groups = {}
+for word in words:
+    key = "".join(sorted(word))
+    if key not in groups:
+        groups[key] = []
+    groups[key].append(word)
+print(list(groups.values()))
